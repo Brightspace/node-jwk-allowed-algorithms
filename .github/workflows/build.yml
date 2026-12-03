@@ -30,3 +30,28 @@ jobs:
       - run: npm ci
 
       - run: npm test
+
+  publish:
+    if: github.ref_type == 'tag'
+
+    needs: build
+
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+
+    permissions:
+      contents: read
+      id-token: write
+
+    environment: publish
+
+    steps:
+      - uses: Brightspace/third-party-actions@actions/checkout
+
+      - uses: Brightspace/setup-node@main
+        with:
+          node-version: 26
+          d2l-registry-token: ${{ secrets.D2L_PACKAGE_REGISTRY_AUTH_TOKEN }}
+
+      - run: npm ci
+      - run: npm publish --provenance --access public --registry https://registry.npmjs.org/
