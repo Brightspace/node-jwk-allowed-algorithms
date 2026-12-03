@@ -1,6 +1,7 @@
 'use strict';
 
-var ec = require('./ec'),
+var akp = require('./akp'),
+	ec = require('./ec'),
 	rsa = require('./rsa');
 
 function getBaseAlgorithms(jwk) {
@@ -10,6 +11,9 @@ function getBaseAlgorithms(jwk) {
 	}
 
 	switch (kty) {
+		case 'AKP': {
+			return akp(jwk);
+		}
 		case 'EC': {
 			return ec(jwk);
 		}
