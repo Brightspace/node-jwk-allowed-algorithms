@@ -1,6 +1,6 @@
 {
   "name": "jwk-allowed-algorithms",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Get an array of algorithms allowed to be used with a JWK.",
   "main": "src/jwk-allowed-algorithms.js",
   "files": [
